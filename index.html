@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calcule Aqui — Folha de Pagamento</title>
+  <link rel="icon" href="Imagens/Logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="logo" aria-label="Cabeçalho">
+    <img src="Imagens/Logo.png" alt="Logo Calcule Aqui">
+  </nav>
+
+  <main class="container" role="main">
+    <h1>Folha de Pagamento</h1>
+
+    <section class="card" aria-labelledby="controles-title">
+      <h2 id="controles-title" class="sr-only">Controles</h2>
+
+      <div class="grid grid-4">
+        <div class="field">
+          <label for="ano">Ano</label>
+          <select id="ano" name="ano">
+            <option value="2025">2025</option>
+            <option value="2026" selected>2026</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="salario">Salário mensal (R$)</label>
+          <input id="salario" name="salario" type="number" step="0.01" placeholder="Ex.: 2000" value="2000">
+        </div>
+
+        <div class="field">
+          <label for="horasDia">Horas normais de trabalho</label>
+          <div class="inline">
+            <input id="horasDia" name="horasDia" type="number" step="0.5" value="8" min="0">
+            <select id="cargaTipo" name="cargaTipo" aria-label="Tipo de carga">
+              <option value="diaria" selected>Diária</option>
+              <option value="semanal">Semanal (44h)</option>
+              <option value="mensal">Mensal (220h)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="diasMes">Dias no mês</label>
+          <input id="diasMes" name="diasMes" type="number" value="30" min="1">
+        </div>
+
+        <div class="field">
+          <label for="domingosMes">Domingos no mês</label>
+          <input id="domingosMes" name="domingosMes" type="number" value="4" min="0">
+        </div>
+
+        <div class="field">
+          <label for="feriadosMes">Feriados no mês</label>
+          <input id="feriadosMes" name="feriadosMes" type="number" value="1" min="0">
+        </div>
+
+        <div class="field">
+          <label>Horas extras?</label>
+          <div class="inline">
+            <label class="radio"><input type="radio" name="he" value="sim" checked> Sim</label>
+            <label class="radio"><input type="radio" name="he" value="nao"> Não</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="heQtd">HE (qtd horas no mês)</label>
+          <input id="heQtd" name="heQtd" type="number" step="0.1" value="0" min="0">
+        </div>
+
+        <div class="field">
+          <label for="heAdic">% adicional HE</label>
+          <input id="heAdic" name="heAdic" type="number" step="1" value="50" min="0">
+        </div>
+
+        <div class="field">
+          <label for="insal">Insalubridade</label>
+          <select id="insal" name="insal">
+            <option value="0" selected>Não</option>
+            <option value="10">10% (grau mínimo)</option>
+            <option value="20">20% (grau médio)</option>
+            <option value="40">40% (grau máximo)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="peric">Periculosidade</label>
+          <select id="peric" name="peric">
+            <option value="0" selected>Não</option>
+            <option value="30">30%</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="dependentes">Dependentes (IRRF)</label>
+          <input id="dependentes" name="dependentes" type="number" value="0" min="0">
+        </div>
+
+        <div class="field">
+          <label for="pensaoPct">Pensão alimentícia (% sobre proventos)</label>
+          <input id="pensaoPct" name="pensaoPct" type="number" step="0.5" value="0" min="0" max="100">
+        </div>
+
+        <div class="field">
+          <label>Faltas injustificadas?</label>
+          <div class="inline">
+            <label class="radio"><input type="radio" name="faltasFlag" value="sim"> Sim</label>
+            <label class="radio"><input type="radio" name="faltasFlag" value="nao" checked> Não</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="faltasQtd">Qtd. de faltas (dias)</label>
+          <input id="faltasQtd" name="faltasQtd" type="number" value="0" min="0">
+        </div>
+
+        <div class="field">
+          <label for="vt">Vale-transporte (6%)</label>
+          <select id="vt" name="vt">
+            <option value="sim" selected>Sim</option>
+            <option value="nao">Não</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="vrValor">Valor do VR (R$ / mês)</label>
+          <input id="vrValor" name="vrValor" type="number" step="0.01" value="0" min="0">
+        </div>
+
+        <div class="field">
+          <label for="vrPct">% descontado do VR</label>
+          <input id="vrPct" name="vrPct" type="number" value="0" min="0" max="100">
+        </div>
+      </div>
+
+      <button id="btnCalcular" type="button">Calcular</button>
+    </section>
+
+    <section class="card" aria-labelledby="resumo-title">
+      <h2 id="resumo-title">Resumo</h2>
+      <div id="resumo" class="grid grid-2" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <div class="grid grid-2 col-gap">
+        <div>
+          <h3>Proventos</h3>
+          <ul id="listaProventos" class="kv" aria-label="Lista de proventos"></ul>
+          <div class="total">
+            <span>Total de proventos:</span>
+            <strong id="totalProventos">R$ 0,00</strong>
+          </div>
+        </div>
+        <div>
+          <h3>Descontos</h3>
+          <ul id="listaDescontos" class="kv" aria-label="Lista de descontos"></ul>
+          <div class="total">
+            <span>Total de descontos:</span>
+            <strong id="totalDescontos">R$ 0,00</strong>
+          </div>
+        </div>
+      </div>
+      <div class="totais-finais">
+        <div><span>Total líquido:</span> <strong id="liquido">R$ 0,00</strong></div>
+        <div><span>Ou total líq. com desc. simplificado:</span> <strong id="liquidoSimpl">R$ 0,00</strong></div>
+      </div>
+    </section>
+
+    <footer class="note" role="contentinfo">
+      * INSS calculado pela tabela progressiva oficial do ano selecionado (2025 ou 2026).
+      IRRF calculado pela tabela vigente desde 2025 (mantida em 2026), com dedução de R$ 189,59 por dependente
+      e, para o ano de 2026, a redução mensal prevista na Lei nº 15.270/2025 (isenção efetiva até R$ 5.000,00
+      e redução parcial até R$ 7.350,00 de rendimento tributável). Insalubridade calculada sobre o salário
+      mínimo vigente no ano; periculosidade sobre o salário base. DSR sobre horas extras e desconto por faltas
+      usam fórmulas simplificadas e não substituem o cálculo oficial de rescisão, 13º salário ou FGTS.
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
